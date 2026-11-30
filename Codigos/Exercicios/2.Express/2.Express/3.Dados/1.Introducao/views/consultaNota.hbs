@@ -1,0 +1,58 @@
+<!-- Centraliza o cartão na tela usando o Grid de 12 colunas -->
+<div class="row justify-content-center">
+    <div class="col-md-8">
+
+        <!-- Cartão principal da consulta -->
+        <div class="card shadow-sm">
+
+            <!-- Cabeçalho escuro com título à esquerda e chave à direita -->
+            <div class="card-header bg-dark text-white
+               d-flex justify-content-between align-items-center">
+                <h2 class="h4 mb-0">
+                    <i class="bi bi-eye"></i>
+                    Consulta da Nota
+                </h2>
+
+                <!-- Crachá (badge) destacando a chave da nota -->
+                <span class="badge bg-secondary">
+                    Id: {{id}}
+                </span>
+            </div>
+
+            <!-- Corpo do cartão com o conteúdo da nota -->
+            <div class="card-body">
+                <h3 class="card-title mb-3">
+                    Importância: {{importancia}}
+                </h3>
+                <h3 class="card-title mb-3">
+                    Título: {{titulo}}
+                </h3>
+
+                <p class="card-text">
+                    Texto: {{texto}}
+                </p>
+            </div>
+
+            <!-- Rodapé do cartão com os botões de ação -->
+            <div class="card-footer bg-white
+               d-flex justify-content-between align-items-center">
+                <!-- Botão de retorno à esquerda -->
+                <a href="/" class="btn btn-outline-secondary">
+                    <i class="bi bi-arrow-left"></i> Voltar
+                </a>
+
+                <!-- Botões de alteração e exclusão à direita -->
+                <div class="d-flex gap-2">
+                    <a href="/nota/altera/{{id}}" class="btn btn-warning">
+                        <i class="bi bi-pencil-square"></i> Alterar
+                    </a>
+
+                    <a href="/nota/deleta/{{id}}" class="btn btn-danger">
+                        <i class="bi bi-trash"></i> Deletar
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>

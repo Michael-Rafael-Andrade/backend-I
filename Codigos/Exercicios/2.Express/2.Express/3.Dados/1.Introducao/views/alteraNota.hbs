@@ -1,0 +1,86 @@
+<!-- Centraliza o cartão de edição na tela -->
+<div class="row justify-content-center">
+    <div class="col-md-8">
+
+        <!-- Cartão principal do formulário de alteração -->
+        <div class="card shadow-sm">
+
+            <!-- Cabeçalho escuro do cartão -->
+            <div class="card-header bg-dark text-white">
+                <h2 class="h4 mb-0">
+                    <i class="bi bi-pencil-square"></i>
+                    Alteração da Nota de Texto
+                </h2>
+            </div>
+
+            <!-- Corpo do cartão com os campos editáveis -->
+            <div class="card-body">
+                <form method="POST" action="/nota/altera/{{id}}">
+
+                    <!-- Campo: Chave (somente leitura) -->
+                    <div class="mb-3">
+                        <label for="id" class="form-label">
+                            Id
+                        </label>
+                        <!-- bg-light deixa o fundo cinza para indicar bloqueio -->
+                        <input type="text" class="form-control bg-light" id="id" name="id" value="{{id}}" readonly />
+                    </div>
+
+                    <!-- Campo: Importância -->
+                    <div class="mb-3">
+                        <label for="importancia">
+                            Importância:
+                        </label>
+                        <input type="number" class="form-control" id="importancia" name="importancia" value="{{importancia}}" />
+                    </div>
+
+                    <!-- Campo: Título -->
+                    <div class="mb-3">
+                        <label for="titulo" class="form-label">
+                            Título
+                        </label>
+                        <input type="text" class="form-control" id="titulo" name="titulo" value="{{titulo}}" />
+                    </div>
+
+                    <!-- Campo: Texto da Nota -->
+                    <div class="mb-3">
+                        <label for="texto" class="form-label">
+                            Texto da Nota
+                        </label>
+                        <textarea class="form-control" id="texto" name="texto" rows="5" >{{texto}}</textarea>
+                    </div>
+
+                    <!-- Campo: Checkbox de Status (Nota lida) -->
+                    <div class="form-check mb-4">
+                        <!-- 
+              Usamos um único <input> com {{#if lida}}checked{{/if}}
+              para evitar repetir código e evitar erros de digitação.
+            -->
+                        <input type="checkbox" class="form-check-input" id="lida" name="lida" {{#if lida}}checked{{/if}} />
+                        <label class="form-check-label" for="lida">
+                            Nota lida
+                        </label>
+                    </div>
+
+                    <!-- Botões de ação alinhados à direita -->
+                    <div class="d-flex justify-content-end gap-2">
+                        <!-- 
+              O botão Cancelar volta para '/' para não marcar
+              a nota como lida acidentalmente na consulta.
+            -->
+                        <a href="/nota/consulta/{{id}}" class="btn btn-outline-secondary">
+                            Cancelar
+                        </a>
+
+                        <button type="submit" class="btn btn-success">
+                            <i class="bi bi-check-circle"></i>
+                            Salvar Alterações
+                        </button>
+                    </div>
+
+                </form>
+            </div>
+
+        </div>
+    </div>
+</div>

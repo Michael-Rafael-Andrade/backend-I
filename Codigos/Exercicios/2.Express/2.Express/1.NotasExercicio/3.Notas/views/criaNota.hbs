@@ -1,0 +1,58 @@
+<!-- Centraliza o formulário na tela usando o sistema de Grid -->
+<div class="row justify-content-center">
+    <!-- Ocupa 8 colunas de 12 em telas médias ou maiores -->
+    <div class="col-md-8">
+        <!-- Cartão com borda suave e sombra -->
+        <div class="card shadow-sm">
+            <!-- Cabeçalho escuro do cartão -->
+            <div class="card-header bg-dark text-white">
+                <h2 class="h4 mb-0">
+                    <i class="bi bi-file-earmark-plus"></i>
+                    Criação de Nova Nota
+                </h2>
+            </div>
+
+            <!-- Corpo do cartão onde fica o formulário -->
+            <div class="card-body">
+                <form method="POST" action="/nota/cria">
+                    <!-- Campo: Chave -->
+                    <div class="mb-3">
+                        <label for="chave" class="form-label">
+                            Chave
+                        </label>
+                        <input type="text" class="form-control" id="chave" name="chave" placeholder="Ex: nota_1"
+                            required />
+                    </div>
+
+                    <!-- Campo: Título -->
+                    <div class="mb-3">
+                        <label for="titulo" class="form-label">
+                            Título
+                        </label>
+                        <input type="text" class="form-control" id="titulo" name="titulo"
+                            placeholder="Digite o título da nota" required />
+                    </div>
+
+                    <!-- Campo: Texto da Nota -->
+                    <div class="mb-3">
+                        <label for="texto" class="form-label">
+                            Texto da Nota
+                        </label>
+                        <textarea class="form-control" id="texto" name="texto" rows="5"
+                            placeholder="Escreva o conteúdo da nota..." required></textarea>
+                    </div>
+
+                    <!-- Botões de ação alinhados à direita -->
+                    <div class="d-flex justify-content-end gap-2">
+                        <a href="/" class="btn btn-outline-secondary">
+                            Cancelar
+                        </a>
+                        <button type="submit" class="btn btn-success">
+                            <i class="bi bi-check-circle"></i> Criar Nota
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

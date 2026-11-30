@@ -1,0 +1,44 @@
+// importação da classe no arquivo "modelos.js"
+var Nota = require("./modelos.js");
+
+const lista_notas = [] // será um vetor de objetos do tipo Nota
+
+class NotaMemoria {
+    // Métodos assincronos para simular os métodos de um ORM
+    async atualiza(chave, titulo, texto, lida){
+        lista_notas[chave] = new Nota(chave, titulo, texto, lida)
+        return lista_notas[chave];
+    }
+    async cria(chave, titulo, texto){
+        lista_notas[chave] = new Nota(chave, titulo, texto, false)
+        return lista_notas[chave];
+    }
+    async consulta(chave){
+        if(lista_notas[chave]) return lista_notas[chave];
+        else throw new Error(`Nota com a chave ${chave} não existe`);
+    }
+    async deleta(chave){
+        if(lista_notas[chave]){
+            delete lista_notas[chave];
+        } else throw new Error(`Nota com a chave ${chave} não existe`);
+    }
+    async lista(){
+        return Object.values(lista_notas);
+    }
+    async lida(chave){
+        if(lista_notas[chave]){
+            lista_notas[chave].lida = true;
+        } else throw new Error(`Nota com a chave ${chave} não existe`);
+    }
+    async naoLida(chave){
+        if(lista_notas[chave]){
+            lista_notas[chave].lida = false;
+        } else throw new Error(`Nota com a chave ${chave} não existe`);
+    }
+
+}
+
+// cria um objeto do tipo NotaMemoria que será utilizado para gerenciar as notas
+var notas = new NotaMemoria();
+
+module.exports = notas; 

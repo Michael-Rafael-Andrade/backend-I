@@ -1,0 +1,9 @@
+/* Cor de fundo suave para destacar os cartões e tabelas */
+body {
+  background-color: #f8f9fa;
+}
+
+/* 
+  As regras manuais anteriores de table, th e td foram removidas
+  para que o Bootstrap controle o visual das tabelas.
+*/
