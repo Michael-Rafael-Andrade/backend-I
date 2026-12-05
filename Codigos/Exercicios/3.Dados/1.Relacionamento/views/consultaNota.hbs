@@ -20,6 +20,7 @@
             </div>
             <!-- Corpo do cartão com o conteúdo da nota -->
             <div class="card-body">
+
                 <h3 class="card-title mb-3">
                     {{titulo}}
                 </h3>
@@ -27,13 +28,15 @@
                 <p class="card-text">
                     {{texto}}
                 </p>
+                <!-- Importância da nota -->
+                <span class="badge bg-secondary">
+                    Importância: {{importancia}} - {{{estrelas this.importancia}}}
+                </span>
+
             </div>
 
 
-            <!-- Importância da nota -->
-            <span class="badge bg-secondary">
-                Importância: {{importancia}}
-            </span>
+
             <!-- Rodapé do cartão com os botões de ação -->
             <div class="card-footer bg-white
                d-flex justify-content-between align-items-center">

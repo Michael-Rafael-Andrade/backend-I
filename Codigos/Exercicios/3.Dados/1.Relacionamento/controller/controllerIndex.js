@@ -18,7 +18,7 @@ exports.tela_principal = async function(req, res){
 }
 
 exports.sobre = async function(req, res){
-    contexto = {
+    const contexto = {
         titulo_pagina: "Sobre o Aplicativo",
     }
 

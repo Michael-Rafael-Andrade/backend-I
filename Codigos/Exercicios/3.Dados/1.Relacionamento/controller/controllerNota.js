@@ -3,7 +3,7 @@ const Nota = require('../model/modelos.js');
 
 // Cria e já exporta a função que será responsável pela criação de nota
 exports.cria_get = async function (req, res) {
-    contexto = {
+    const contexto = {
         titulo_pagina: "Criação de Nota",
     }
 
@@ -45,7 +45,7 @@ exports.consulta = async function (req, res) {
         },
     )
 
-    contexto = {
+    const contexto = {
         titulo_pagina: "Consulta a Nota",
         id: nota.id,
         titulo: nota.titulo,
@@ -63,7 +63,7 @@ exports.altera_get = async function (req, res) {
 
     var nota = await Nota.findByPk(id);
 
-    contexto = {
+    const contexto = {
         titulo_pagina: "Altera a Nota",
         id: nota.id,
         titulo: nota.titulo,
@@ -83,7 +83,7 @@ exports.altera_post = async function (req, res) {
         titulo: req.body.titulo,
         texto: req.body.texto,
         importancia: Number(req.body.importancia),
-        lida: req.body.status === 'on' ? true : false,
+        lida: req.body.lida === 'on' ? true : false,
     }
 
     // atualiza a nota com a chave
