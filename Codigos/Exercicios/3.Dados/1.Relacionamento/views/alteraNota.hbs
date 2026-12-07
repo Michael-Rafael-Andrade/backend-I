@@ -43,12 +43,39 @@
                     </div>
 
                     <!-- Campo: Importância -->
+                    <!-- Campo: Importância (exemplo para alteraNota.hbs) -->
                     <div class="mb-3">
-                        <label for="importancia" class="form-label">
-                            Importância
-                        </label>
-                        <input type="number" class="form-control" id="importancia" name="importancia"
-                            value="{{importancia}}" required />
+                        <label class="form-label d-block">Importância</label>
+
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="radio" id="imp1" name="importancia" value="1" {{#if
+                                (igual importancia 1)}}checked{{/if}} required />
+                            <label class="form-check-label" for="imp1">1  {{{estrelas 1}}}</label>
+                        </div>
+
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="radio" id="imp2" name="importancia" value="2" {{#if
+                                (igual importancia 2)}}checked{{/if}} />
+                            <label class="form-check-label" for="imp2">2 {{{estrelas 2}}}</label>
+                        </div>
+
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="radio" id="imp3" name="importancia" value="3" {{#if
+                                (igual importancia 3)}}checked{{/if}} />
+                            <label class="form-check-label" for="imp3">3 {{{estrelas 3}}}</label>
+                        </div>
+
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="radio" id="imp4" name="importancia" value="4" {{#if
+                                (igual importancia 4)}}checked{{/if}} />
+                            <label class="form-check-label" for="imp4">4 {{{estrelas 4}}}</label>
+                        </div>
+
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="radio" id="imp5" name="importancia" value="5" {{#if
+                                (igual importancia 5)}}checked{{/if}} />
+                            <label class="form-check-label" for="imp5">5 {{{estrelas 5}}}</label>
+                        </div>
                     </div>
 
                     <!-- Campo: Checkbox de Status (Nota lida) -->
@@ -57,7 +84,8 @@
               Usamos um único <input> com {{#if lida}}checked{{/if}}
               para evitar repetir código e evitar erros de digitação.
             -->
-                        <input type="checkbox" class="form-check-input" id="lida" name="lida" {{#if lida}}checked{{/if}} />
+                        <input type="checkbox" class="form-check-input" id="lida" name="lida" {{#if
+                            lida}}checked{{/if}} />
                         <label class="form-check-label" for="lida">
                             Nota lida
                         </label>

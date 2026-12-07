@@ -23,6 +23,10 @@ hbs.registerHelper('estrelas', function(quantidade){
   return html;
 });
 
+hbs.registerHelper('igual', function(a, b){
+  return a == b;
+});
+
 app.use(logger('dev'));
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
