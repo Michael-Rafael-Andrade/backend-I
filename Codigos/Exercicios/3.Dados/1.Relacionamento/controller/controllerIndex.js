@@ -1,8 +1,8 @@
 // importação da classe que gerencia as notas na memória
-const Nota = require('../model/modelos.js');
+const { Nota } = require('../model/modelos.js');
 
 // cria e já exporta a função que será responsável pela tela principal
-exports.tela_principal = async function(req, res){
+exports.tela_principal = async function (req, res) {
     // nota criada para teste
     // await notas.cria('nota_1', "Olá mundo, Notas", "Esta é uma nota para testar as funcionalidades da aplicação de notas.");
 
@@ -17,7 +17,7 @@ exports.tela_principal = async function(req, res){
     res.render('index', contexto);
 }
 
-exports.sobre = async function(req, res){
+exports.sobre = async function (req, res) {
     const contexto = {
         titulo_pagina: "Sobre o Aplicativo",
     }

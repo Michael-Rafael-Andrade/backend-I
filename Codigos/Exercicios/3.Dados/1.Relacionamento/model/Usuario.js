@@ -30,3 +30,5 @@ Usuario.init(
         updatedAt: 'atualizada_em',
     },
 );
+
+module.exports = Usuario;

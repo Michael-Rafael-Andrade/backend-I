@@ -26,7 +26,11 @@ router.get('/lida/:id', controllerNota.lida);
 /* GET Marca Nota como Não Lida */
 router.get('/naolida/:id', controllerNota.naolida);
 
+/* GET Cria dados genérico */
+router.get('/criadados', controllerNota.cria_dados);
 
+/* GET Relatório */
+router.get('/relatorio', controllerNota.relatorio);
 
 
 module.exports = router;

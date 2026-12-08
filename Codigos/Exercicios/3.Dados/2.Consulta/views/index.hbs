@@ -1,0 +1,84 @@
+<!-- Cabeçalho da página com título e botão para nova nota -->
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h2 mb-0">
+    <i class="bi bi-card-list"></i> Minhas Notas
+  </h1>
+  <a href="/nota/cria" class="btn btn-primary">
+    <i class="bi bi-plus-circle"></i> Criar Nota
+  </a>
+</div>
+
+<!-- Verifica se existem notas cadastradas para exibir a tabela -->
+{{#if notas}}
+<!-- table-responsive evita quebra de layout em telas pequenas -->
+<div class="table-responsive shadow-sm rounded">
+  <table class="table table-hover table-bordered bg-white mb-0">
+    <!-- Cabeçalho escuro da tabela -->
+    <thead class="table-dark">
+      <tr>
+        <th scope="col" class="text-center">ID</th>
+        <th scope="col" class="text-center">Título</th>
+        <th scope="col" class="text-center">Importância</th>
+        <th scope="col" class="text-center">Altera Status</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <!-- Percorre todas as notas enviadas pelo controller -->
+      {{#each notas}}
+      {{#if this.lida}}
+      <!-- Bloco para nota JÁ LIDA (exibição normal) -->
+      <tr class="align-middle">
+        <td>{{this.id}}</td>
+        <td>
+          <a href="/nota/consulta/{{this.id}}" class="text-decoration-none text-dark">
+            {{this.titulo}}
+          </a>
+        </td>
+        <td class="text-center">
+          {{{estrelas this.importancia}}}
+        </td>
+        <td class="text-center">
+          <a href="/nota/naolida/{{this.id}}" class="btn btn-sm btn-outline-secondary">
+            <i class="bi bi-envelope"></i>
+            Marcar como não lida
+          </a>
+        </td>
+      </tr>
+      {{else}}
+      <!-- Bloco para nota NÃO LIDA (destaque em negrito) -->
+      <tr class="align-middle table-light">
+        <td><strong>{{this.id}}</strong></td>
+        <td>
+          <strong>
+            <a href="/nota/consulta/{{this.id}}" class="text-decoration-none">
+              {{this.titulo}}
+            </a>
+          </strong>
+        </td>
+        <td class="text-center">
+          {{{estrelas this.importancia}}}
+        </td>
+        <td class="text-center">
+          <a href="/nota/lida/{{this.id}}" class="btn btn-sm btn-outline-primary">
+            <i class="bi bi-envelope-open"></i>
+            Marcar como lida
+          </a>
+        </td>
+      </tr>
+      {{/if}}
+      {{/each}}
+    </tbody>
+  </table>
+</div>
+{{else}}
+{{#if pesquisa}}
+<div class="alert alert-warning">
+  Sem resultados para a pesquisa realizada.
+</div>
+{{else}}
+<div class="alert alert-info">
+  Ainda não há notas cadastradas.
+</div>
+{{/if}}
+{{/if}}
