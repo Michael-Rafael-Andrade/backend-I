@@ -4,22 +4,25 @@ const sequelize = require('./server.js');
 class Nota extends Model { }
 Nota.init(
     {
+        // substituindo o atributo 'chave'
         id: { type: DataTypes.INTEGER, primaryKey: true, autoIncrement: true, allowNull: false },
-        titulo: { type: DataTypes.STRING, allowNull: false },
+        titulo: { type: DataTypes.STRING, unique: true, allowNull: false },
         texto: { type: DataTypes.TEXT, allowNull: false },
         importancia: { type: DataTypes.INTEGER, allowNull: false },
-        lida: { type: DataTypes.BOOLEAN, allowNull: false, defaultValue: false },
+        lida: { type: DataTypes.BOOLEAN, defaultValue: false },
     },
-    {
-        sequelize,
-        tableName: 'Nota',
-        name: {
-            singular: 'nota',
-            plural: 'notas',
-        },
-        createdAt: 'criada_em',
-        updatedAt: 'atualizada_em',
-    }
+    { // configurações adicionais do modelo
+        sequelize,  // para estabelecer conexão com BD
+        freezeTableName: true, // nome da tabela igual ao nome da classe
+        // Define manualmente singular e plural para que o
+        // Sequelize gere createNota(), countNotas(), etc.
+        // name: {
+        //     singular: 'nota',
+        //     plural: 'notas',
+        // },
+        createdAt: 'criada_em', // nome do atributo 'createdAt'
+        updatedAt: 'atualizada_em', // nome do atributo 'updatedAt'
+    },
 );
 class Usuario extends Model { }
 Usuario.init(
@@ -42,14 +45,14 @@ Tag.init(
     {
         id: { type: DataTypes.INTEGER, primaryKey: true, autoIncrement: true, allowNull: false },
         tag: { type: DataTypes.STRING(32), allowNull: false, unique: true },
-        cor: { type: DataTypes.STRING(16) }, // opcional
+        cor: { type: DataTypes.STRING(16) },
     },
     {
         sequelize,
         freezeTableName: true,
         createdAt: 'criada_em',
         updatedAt: 'atualizada_em',
-    }
+    },
 );
 
 // Relacionamento 1:N — Usuario possui N Notas (obrigatório)
@@ -63,30 +66,27 @@ Usuario.hasMany(Nota, {
 });
 
 Nota.belongsTo(Usuario, {
-    foreignKey: {
-        name: 'usuario_id',
-        allowNull: false,
-    },
+    foreignKey: 'usuario_id',
 });
 
-// Relacionamento N:N — Nota <-> Tag (opcional)
+// Definindo o relacionamento N:N — entre Nota <-> Tag 
 Nota.belongsToMany(Tag, {
+    onDelete: 'CASCADE',
+    onUpdate: 'RESTRICT',
     through: 'Nota_Tag',
     foreignKey: 'nota_id',
     otherKey: 'tag_id',
-    onDelete: 'CASCADE',
-    onUpdate: 'RESTRICT',
 });
 
 Tag.belongsToMany(Nota, {
     through: 'Nota_Tag',
     foreignKey: 'tag_id',
     otherKey: 'nota_id',
-    onDelete: 'CASCADE',
-    onUpdate: 'RESTRICT',
+    // onDelete: 'CASCADE',
+    // onUpdate: 'RESTRICT',
 });
 
-sequelize.sync().then(() => {
+sequelize.sync({ alter: true }).then(() => {
     console.log('Modelos sincronizados com o banco de dados.');
 }).catch((error) => {
     console.error('Erro ao sincronizar modelos: ', error);

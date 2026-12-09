@@ -36,17 +36,15 @@
                 <!-- Usuário responsável pela nota -->
                 <p class="mb-2">
                     <strong>Usuário:</strong>
-                    {{usuario.nome}} {{usuario.sobrenome}} ({{usuario.email}})
+                    {{nota.usuario}}
                 </p>
 
                 <!-- Tags associadas à nota com cor de fundo -->
                 <div class="mb-3">
                     <strong>Tags:</strong>
-                    {{#if tags.length}}
-                    {{#each tags}}
-                    <span class="badge me-1" style="background-color: {{this.cor}};">
-                        {{this.tag}}
-                    </span>
+                    {{#if nota.tags.length}}
+                    {{#each nota.tags}}
+                    <span><i class="bi bi-tag"></i>{{this.tag}}</span>
                     {{/each}}
                     {{else}}
                     <span class="text-muted">Nenhuma tag associada.</span>

@@ -27,7 +27,7 @@ router.get('/lida/:id', controllerNota.lida);
 router.get('/naolida/:id', controllerNota.naolida);
 
 /* GET Cria dados genérico */
-router.get('/criadados', controllerNota.cria_dados);
+router.get('/criadados', controllerNota.povoamento);
 
 /* GET Relatório */
 router.get('/relatorio', controllerNota.relatorio);

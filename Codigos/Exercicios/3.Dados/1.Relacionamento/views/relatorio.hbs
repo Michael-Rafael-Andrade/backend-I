@@ -1,86 +1,19 @@
-<h1 class="mb-4"><i class="bi bi-bar-chart-line"></i> Relatórios</h1>
+<h2 class="titulo">Relatório de Dados Cadastrados</h2>
+<br>
+<p><b>Usuários Cadastrados: </b>{{info.num_usuarios}}</p>
+<p><b>Notas Cadastradas: </b>{{info.num_notas}}</p>
+<p><b>Tags Cadastradas: </b>{{info.num_tags}}</p>
+<hr>
+<p><b>Número de Notas de cada Usuário: </b><br>
+    {{#each info.notas_por_usuario}}
+        <span><i class="bi bi-person-circle"></i> {{this.usuario}}: {{this.num_notas}}</span><br>
+    {{/each}}
+</p>
+<p><b>Número de Notas de cada Tag: </b></p>
+    {{#each info.notas_por_tag}}
+        <span><i class="bi bi-tag"></i>{{this.tag}}: {{this.num_tags}} </span><br>
+    {{/each}}
+</p>
 
-<!-- Cards de totais gerais -->
-<div class="row g-3 mb-4">
-    <div class="col-md-4">
-        <div class="card text-center shadow-sm">
-            <div class="card-body">
-                <h6 class="text-muted">Total de Usuários</h6>
-                <p class="display-6 fw-bold mb-0">{{totalUsuarios}}</p>
-            </div>
-        </div>
-    </div>
-    <div class="col-md-4">
-        <div class="card text-center shadow-sm">
-            <div class="card-body">
-                <h6 class="text-muted">Total de Notas</h6>
-                <p class="display-6 fw-bold mb-0">{{totalNotas}}</p>
-            </div>
-        </div>
-    </div>
-    <div class="col-md-4">
-        <div class="card text-center shadow-sm">
-            <div class="card-body">
-                <h6 class="text-muted">Total de Tags</h6>
-                <p class="display-6 fw-bold mb-0">{{totalTags}}</p>
-            </div>
-        </div>
-    </div>
-</div>
-
-<!-- Tabelas por Usuário e por Tag -->
-<div class="row g-4">
-    <div class="col-md-6">
-        <div class="card shadow-sm">
-            <div class="card-header fw-bold">Notas por Usuário</div>
-            <div class="card-body p-0">
-                <table class="table table-striped mb-0">
-                    <thead>
-                        <tr>
-                            <th>Usuário</th>
-                            <th>E-mail</th>
-                            <th class="text-end">Qtd. Notas</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        {{#each notasPorUsuario}}
-                        <tr>
-                            <td>{{this.nome}}</td>
-                            <td>{{this.email}}</td>
-                            <td class="text-end fw-bold">{{this.qtdNotas}}</td>
-                        </tr>
-                        {{/each}}
-                    </tbody>
-                </table>
-            </div>
-        </div>
-    </div>
-
-    <div class="col-md-6">
-        <div class="card shadow-sm">
-            <div class="card-header fw-bold">Notas por Tag</div>
-            <div class="card-body p-0">
-                <table class="table table-striped mb-0">
-                    <thead>
-                        <tr>
-                            <th>Tag</th>
-                            <th class="text-end">Qtd. Notas</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        {{#each notasPorTag}}
-                        <tr>
-                            <td>
-                                <span class="badge" style="background-color: {{this.cor}};">
-                                    {{this.tag}}
-                                </span>
-                            </td>
-                            <td class="text-end fw-bold">{{this.qtdNotas}}</td>
-                        </tr>
-                        {{/each}}
-                    </tbody>
-                </table>
-            </div>
-        </div>
-    </div>
-</div>
+<br>
+<a href="/">Voltar</a>
