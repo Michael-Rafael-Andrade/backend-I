@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="utf-8">
+  <title>{{titulo_pagina}}</title>
+  <!-- Importação do CSS offline do Bootstrap -->
+  <link rel="stylesheet" href="/stylesheets/bootstrap/bootstrap.min.css" />
+  <!-- Importação do CSS complementar da aplicação -->
+  <link rel="stylesheet" href="/stylesheets/style.css" />
+  <!-- Configuração de design responsivo (Mobile First) -->
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+</head>
+
+<body>
+  <div class="navbar navbar-expand-lg">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="/">
+        <h3><i class="bi bi-file-text" style="font-size: 1.7rem; color: #000000e6;"></i>Notas</h3>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup"
+        aria-controls="" navbarNavAltMarkup" aria-expanded="false" aria-label="" Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+        <div class="navbar-nav">
+          <a class="nav-link" href="/"><i class="bi bi-house"></i> Home</a>
+          <a class="nav-link" href="/sobre"><i class="bi bi-info-square"></i> Sobre</a>
+          <a class="nav-link" href="/nota/cria"><i class="bi bi-envelope-plus"></i> Criar Nota</a>
+          <a class="nav-link" href="/nota/povoamento"><i class="bi bi-file-plus"></i> Criar Dados</a>
+          <a class="nav-link" href="/nota/relatorio"><i class="bi bi-file-ruled"></i> Relatório</a>
+          <a class="nav-link" href="/nota/importantes"><i class="bi bi-exclamation-circle-fill"></i> Notas
+            Importantes</a>
+        </div>
+        <form class="d-flex" method="post" style="align-items: baseline;">
+          {{#if pesquisa}}
+          <input class="form-control me-2" type="search" name="termo" placeholder="Pesquisa por Título" size="30"
+            value="{{pesquisa}}">
+          <a class="btn btn-outline-danger" href="/" style="margin-top: 20px;"><i class="bi bi-x-circle"></i></a>
+          {{else}}
+          <input class="form-control me-2" type="search" name="termo" placeholder="Pesquisa por Título" size="30" />
+          <button class="btn btn-outline-success" type="submit"><i class="bi bi-search"></i></button>
+          {{/if}}
+        </form>
+      </div>
+    </div>
+</div>
+    <!-- Local onde o conteúdo de cada página (.hbs) será inserido -->
+    {{{body}}}
+
+    <!-- Importação do JavaScript offline do Bootstrap -->
+    <script src="/javascripts/bootstrap/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
