@@ -1,6 +1,5 @@
 // Importação das classes que gerenciam as notas na memoria
 const { Nota, Usuario, Tag } = require('../model/modelos.js');
-const { Op } = require('sequelize');
 
 // Cria e já exporta a função que será responsável pela criação de nota
 exports.cria_get = async function (req, res) {
@@ -31,38 +30,29 @@ exports.cria_post = async function (req, res) {
 
 // cria e já exporta a função que será responsável pela consulta à Nota
 exports.consulta = async function (req, res) {
-    const id = req.params.id;
-    const nota = await Nota.findByPk(id);
-
+    // informação passada como parâmetro na url
+    var id = req.params.id;
+    
+    var nota = await Nota.findByPk(id);
     await Nota.update(
         { lida: true },
         { where: { id: id } }
     );
 
+    nota.dataValues.tags = await nota.getTags()
     const usuario = await nota.getUsuario();
-    const tags = await nota.getTags();
+    const nome = usuario.dataValues.nome
+    nota.dataValues.usuario = nome;
 
     const contexto = {
         titulo_pagina: "Consulta a Nota",
-        id: nota.id,
-        titulo: nota.titulo,
-        texto: nota.texto,
-        importancia: nota.importancia,
-        usuario: {
-            nome: usuario.nome,
-            sobrenome: usuario.sobrenome,
-            email: usuario.email,
-        },
-        tags: tags.map((t) => ({
-            tag: t.tag,
-            cor: t.cor,
-        })),
-    };
+        nota: nota.dataValues,
+    }
 
     res.render('consultaNota', contexto);
 };
 
-// Cria e já exporta a função que será responsável pela alteração da Nota
+// Cria e já exporta a função que será responsável pela alteração da nota
 exports.altera_get = async function (req, res) {
     // informação passada como parãmetro na URL
     var id = req.params.id;
@@ -154,179 +144,157 @@ exports.naolida = async function (req, res) {
     res.redirect('/');
 }
 
-exports.cria_dados = async function (req, res) {
-    // 1. Criar os 3 usuários
-    const alice = await Usuario.create({
+exports.povoamento = async function (req, res) {
+    // criação de usuários
+    const usuario1 = await Usuario.create({
         nome: 'Alice',
-        sobrenome: 'Silva',
-        email: 'alice@email.com',
+        sobrenome: 'Costa',
+        email: 'alice@email.com.br',
     });
 
-    const ricardo = await Usuario.create({
+    const usuario2 = await Usuario.create({
         nome: 'Ricardo',
-        sobrenome: 'Oliveira',
-        email: 'ricardo@email.com',
+        sobrenome: 'Silva',
+        email: 'ricardo@email.com.br',
     });
 
-    const mariana = await Usuario.create({
+    const usuario3 = await Usuario.create({
         nome: 'Mariana',
-        sobrenome: 'Souza',
-        email: 'mariana@email.com',
+        sobrenome: 'Oliveira',
+        email: 'mariana@email.com.br',
     });
 
     // 2. Criar as 3 tags com cor em hexadecimal
-    const tagTrabalho = await Tag.create({
+    const tag1 = await Tag.create({
         tag: 'Trabalho',
-        cor: '#0d6efd', // azul
+        cor: '#0dbeffff',
     });
 
-    const tagPessoal = await Tag.create({
+    const tag2 = await Tag.create({
         tag: 'Pessoal',
-        cor: '#198754', // verde
+        cor: '#ffc043ff',
     });
 
-    const tagUrgente = await Tag.create({
+    const tag3 = await Tag.create({
         tag: 'Urgente',
-        cor: '#dc3545', // vermelho
+        cor: '#ff3033ff', 
     });
 
-    // 3. Criar 3 notas para cada usuário (usuario.createNota já preenche usuario_id)
-    // Notas da Alice
-    const n1 = await alice.createNota({
-        titulo: 'Entregar relatório mensal',
-        texto: 'Consolidar os indicadores de vendas e enviar para a diretoria.',
+    // criação de notas associadas aos usuários
+    const nota1_usuario1 = await Nota.create({
+        titulo: 'Comprar mantimentos',
+        texto: 'Leite, pão, ovos, frutas e vegetais',
+        importancia: 1,
+        usuario_id: usuario1.id,
+    });
+    await nota1_usuario1.addTags([tag2]);
+
+    const nota2_usuario1 = await Nota.create({
+        titulo: 'Reunião com a equipe',
+        texto: 'Discutir o progresso do projeto e próximos passos',
         importancia: 5,
-        lida: false,
+        usuario_id: usuario1.id,
     });
-    const n2 = await alice.createNota({
-        titulo: 'Comprar presente de aniversário',
-        texto: 'Passar na livraria depois do expediente.',
-        importancia: 3,
-        lida: true,
+    await nota2_usuario1.addTags([tag1, tag3]);
+
+    const nota3_usuario1 = await Nota.create({
+        titulo: 'Ligar para o encanador',
+        texto: 'Agendar conserto do vazamento na cozinha',
+        importancia: 4,
+        usuario_id: usuario1.id,
     });
-    const n3 = await alice.createNota({
+    await nota3_usuario1.addTags([tag2, tag3])
+
+    const nota1_usuario2 = await Nota.create({
+        titulo: 'Consulta médica',
+        texto: 'Check-up anual às 10h',
+        importancia: 4,
+        usuario_id: usuario2.id,
+    });
+    await nota1_usuario2.addTags([tag2]);
+
+    const nota2_usuario2 = await Nota.create({
         titulo: 'Preparar apresentação',
-        texto: 'Revisar slides da reunião de segunda-feira.',
-        importancia: 4,
-        lida: false,
-    });
-
-    // Notas do Ricardo
-    const n4 = await ricardo.createNota({
-        titulo: 'Renovar CNH',
-        texto: 'Agendar exame médico ainda esta semana.',
+        texto: 'Criar slides para a conferência de tecnologia',
         importancia: 5,
-        lida: false,
+        usuario_id: usuario2.id,
     });
-    const n5 = await ricardo.createNota({
-        titulo: 'Revisar pull requests',
-        texto: 'Validar alterações pendentes no repositório do backend.',
-        importancia: 4,
-        lida: true,
+    await nota2_usuario2.addTags([tag1]);
+
+    const nota3_usuario2 = await Nota.create({
+        titulo: 'Renovar seguro do carro',
+        texto: 'Verificar opções e renovar antes do vencimento',
+        importancia: 3,
+        usuario_id: usuario2.id,
     });
-    const n6 = await ricardo.createNota({
-        titulo: 'Lista de mercado',
-        texto: 'Café, leite, pão integral e frutas.',
+    await nota3_usuario2.addTags([tag3]);
+
+    const nota1_usuario3 = await Nota.create({
+        titulo: 'Planejar viagem',
+        texto: 'Reservar voos e hotéis para as férias de verão',
         importancia: 2,
-        lida: false,
+        usuario_id: usuario3.id,
     });
+    await nota1_usuario3.addTags([tag2]);
 
-    // Notas da Mariana
-    const n7 = await mariana.createNota({
-        titulo: 'Corrigir bug no login',
-        texto: 'Investigar erro de sessão expirada em produção.',
-        importancia: 5,
-        lida: false,
-    });
-    const n8 = await mariana.createNota({
-        titulo: 'Marcar dentista',
-        texto: 'Ligar para a clínica na parte da manhã.',
-        importancia: 2,
-        lida: true,
-    });
-    const n9 = await mariana.createNota({
-        titulo: 'Planejar sprint',
-        texto: 'Definir prioridades e distribuir tarefas com o time.',
+    const nota2_usuario3 = await Nota.create({
+        titulo: 'Pagar contas',
+        texto: 'Energia, água, internet e telefone',
         importancia: 4,
-        lida: false,
+        usuario_id: usuario3.id,
+    })
+    await nota2_usuario3.addTags([tag3]);
+
+    const nota3_usuario3 = await Nota.create({
+        titulo: 'Aula de yoga',
+        texto: 'Participar de aula online às 18h',
+        importancia: 1,
+        usuario_id: usuario3.id,
     });
+    await nota3_usuario3.addTags([tag2]);
 
-    // 4. Vincular de 1 a 2 tags por nota na tabela Nota_Tag
-    await n1.addTags([tagTrabalho, tagUrgente]);
-    await n2.addTag(tagPessoal);
-    await n3.addTag(tagTrabalho);
-
-    await n4.addTags([tagPessoal, tagUrgente]);
-    await n5.addTag(tagTrabalho);
-    await n6.addTag(tagPessoal);
-
-    await n7.addTags([tagTrabalho, tagUrgente]);
-    await n8.addTag(tagPessoal);
-    await n9.addTag(tagTrabalho);
-
+    // redireciona para a página principal
     res.redirect('/');
 };
 
-exports.relatorio = async function (req, res) {
-    const totalUsuarios = await Usuario.count();
-    const totalNotas = await Nota.count();
-    const totalTags = await Tag.count();
 
-    const listaUsuarios = await Usuario.findAll();
-    const notasPorUsuario = [];
-    for (const u of listaUsuarios) {
-        const qtdNotas = await u.countNotas();
-        notasPorUsuario.push({
-            nome: `${u.nome} ${u.sobrenome || ''}`.trim(),
-            email: u.email,
-            qtdNotas: qtdNotas,
+
+
+
+exports.relatorio = async function (req, res) {
+    const total_usuarios = await Usuario.count();
+    const total_notas = await Nota.count();
+    const total_tags = await Tag.count();
+
+    const notas_por_usuario = [];
+    const usuarios = await Usuario.findAll();
+    for (const usuario of usuarios) {
+        const num_notas = await usuario.countNota();
+        notas_por_usuario.push({
+            usuario: usuario.nome,
+            num_notas: num_notas,
         });
     }
 
-    const listaTags = await Tag.findAll();
-    const notasPorTag = [];
-    for (const t of listaTags) {
-        const qtdNotas = await t.countNotas();
-        notasPorTag.push({
-            tag: t.tag,
-            cor: t.cor,
-            qtdNotas: qtdNotas,
+    const notas_por_tag = [];
+    const tags = await Tag.findAll();
+    for (const tag of tags) {
+        const num_tags = await tag.countNota();
+        notas_por_tag.push({
+            tag: tag.tag,
+            num_tags: num_tags,
         });
     }
 
     const contexto = {
-        titulo_pagina: 'Relatórios',
-        totalUsuarios,
-        totalNotas,
-        totalTags,
-        notasPorUsuario,
-        notasPorTag,
+        titulo_pagina: 'Relatório de Dados',
+        info: {
+            num_usuarios: total_notas,
+            num_notas: total_notas,
+            num_tags: total_tags,
+            notas_por_usuario: notas_por_usuario,
+            notas_por_tag: notas_por_tag,
+        }
     };
-
     res.render('relatorio', contexto);
 };
-
-exports.importantes = async function (req, res) {
-    const notas = await Nota.findAll({
-        attributes: ['id', 'titulo', 'importancia'],
-        where: {
-            importancia: {
-                [Op.between]: [4, 5],
-            },
-        },
-        order: [['importancia', 'DESC']],
-    });
-
-    const contexto = {
-        titulo_pagina: 'Notas Importantes',
-        notas: notas.map((n) => ({
-            id: n.id,
-            titulo: n.titulo,
-            importancia: n.importancia,
-        })),
-    };
-
-    res.render('notasImportantes', contexto);
-};
-
- 

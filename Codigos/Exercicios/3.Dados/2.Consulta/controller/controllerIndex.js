@@ -1,7 +1,7 @@
 const { Op } = require('sequelize');
 const { Nota } = require('../model/modelos.js');
 
-exports.tela_principal = async function (req, res) {
+exports.get_tela_principal = async function (req, res) {
     const pesquisa = req.body?.pesquisa ? req.body.pesquisa.trim() : '';
 
     const opcoes = pesquisa
@@ -18,6 +18,28 @@ exports.tela_principal = async function (req, res) {
 
     res.render('index', contexto);
 };
+
+exports.post_tela_principal = async function(req, res){
+    // obtém o termo da pesquisa
+    const termo = req.body.termo;
+
+    const notas = await Nota.findAll({
+        where: {
+            titulo: {
+                [Op.substring]: termo
+            }
+        }
+    })
+
+    const contexto = {
+        titulo_pagina: "Gerenciador de Notas de Texto",
+        notas: notas,
+        pesquisa: termo,
+    }
+
+    // renderiza o arquivo index.hbs, dentro da pasta view
+    res.render('index', contexto);
+}
 
 exports.sobre = async function (req, res) {
     const contexto = {
