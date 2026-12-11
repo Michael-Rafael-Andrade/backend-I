@@ -1,5 +1,5 @@
 // Importação das classes que gerenciam as notas na memoria
-const { Nota, Usuario, Tag } = require('../model/modelos.js');
+const Nota = require('../model/modelos.js');
 
 // Cria e já exporta a função que será responsável pela criação de nota
 exports.cria_get = async function (req, res) {
@@ -17,7 +17,7 @@ exports.cria_post = async function (req, res) {
     const nova_nota = {
         titulo: req.body.titulo,
         texto: req.body.texto,
-        importancia: Number(req.body.importancia),
+        importancia: req.body.importancia,
         // não precisa passar o campo 'lida' por ter o valor padrão
     }
 
@@ -32,36 +32,31 @@ exports.cria_post = async function (req, res) {
 exports.consulta = async function (req, res) {
     // informação passada como parâmetro na url
     var id = req.params.id;
-    
-    var nota = await Nota.findByPk(id);
-    await Nota.update(
-        { lida: true },
-        { where: { id: id } }
-    );
 
-    nota.dataValues.tags = await nota.getTags()
-    const usuario = await nota.getUsuario();
-    const nome = usuario.dataValues.nome
-    nota.dataValues.usuario = nome;
+    var nota = await Nota.findById(id);
+    await Nota.updateOne(
+        { _id: id },  // filtro apra encontrar a nota
+        { lida: true }, // atualização do campo lida para true
+    );
 
     const contexto = {
         titulo_pagina: "Consulta a Nota",
-        nota: nota.dataValues,
+        nota: nota, // remover referência para "dataValues"
     }
-
+    // res render = renderiza o arquivo dentro da pasta view
     res.render('consultaNota', contexto);
 };
 
 // Cria e já exporta a função que será responsável pela alteração da nota
 exports.altera_get = async function (req, res) {
     // informação passada como parãmetro na URL
-    var id = req.params.id;
+    var id = req.params._id;
 
-    var nota = await Nota.findByPk(id);
+    var nota = await Nota.findById(id);
 
     const contexto = {
         titulo_pagina: "Altera a Nota",
-        id: nota.id,
+        id: nota._id,
         titulo: nota.titulo,
         texto: nota.texto,
         importancia: nota.importancia,
@@ -74,23 +69,19 @@ exports.altera_get = async function (req, res) {
 
 // Cria e já exporta a função que será responsável pela alteração da Nota (POST)
 exports.altera_post = async function (req, res) {
-    // Obtém as informações do formulário
-    const nova_nota = {
+    // altera os valores de uma nota 
+    const nota_atualizada = {
         titulo: req.body.titulo,
         texto: req.body.texto,
-        importancia: Number(req.body.importancia),
+        importancia: req.body.importancia,
         lida: req.body.lida === 'on' ? true : false,
     }
 
-    // atualiza a nota com a chave
-    await Nota.update(
-        nova_nota,
-        {
-            where: {
-                id: req.body.id
-            }
-        },
-    );
+    // atualiza a nota com os dados do formulário
+    await Nota.updateOne(
+        { _id: req.body.id },
+        nota_atualizada,
+    )
 
     // redireciona para a página de consulta da nota
     res.redirect('/');
@@ -100,11 +91,7 @@ exports.altera_post = async function (req, res) {
 exports.deleta = async function (req, res) {
     // informação passada como parâmetro na URL
     var id = req.params.id;
-    await Nota.destroy({
-        where: {
-            id: id
-        },
-    });
+    await Nota.deleteOne({ id: _id })
 
     // redireciona para a página principal
     res.redirect('/');
@@ -114,14 +101,9 @@ exports.deleta = async function (req, res) {
 exports.lida = async function (req, res) {
     // pegar a chave pela url
     const id = req.params.id;
-    await Nota.update({
-        lida: true
-    },
-        {
-            where: {
-                id: id,
-            }
-        },
+    await Nota.updateOne(
+        { id: _id },
+        { lida: false },
     )
 
     res.redirect('/');
@@ -130,16 +112,10 @@ exports.lida = async function (req, res) {
 
 // Cria e já exporta a função que será responsável pela nota naolida
 exports.naolida = async function (req, res) {
-    var id = req.params.id;
-    await Nota.update(
-        {
-            lida: false,
-        },
-        {
-            where: {
-                id: id,
-            }
-        },
+    const id = req.params.id;
+    await Nota.updateOne(
+        { id: _id },
+        { lida: true },
     )
     res.redirect('/');
 }
@@ -177,7 +153,7 @@ exports.povoamento = async function (req, res) {
 
     const tag3 = await Tag.create({
         tag: 'Urgente',
-        cor: '#ff3033ff', 
+        cor: '#ff3033ff',
     });
 
     // criação de notas associadas aos usuários

@@ -1,21 +1,16 @@
-const { Op } = require('sequelize');
-const { Nota } = require('../model/modelos.js');
+const Nota = require('../model/modelos.js');
 
+// cria e já exporta a função que será responsável pela tela principal
 exports.get_tela_principal = async function (req, res) {
-    const pesquisa = req.body?.pesquisa ? req.body.pesquisa.trim() : '';
-
-    const opcoes = pesquisa
-        ? { where: { titulo: { [Op.substring]: pesquisa } } }
-        : {};
-
-    const notas = await Nota.findAll(opcoes);
+    // lista todas as notas utilizando o método do Mongoose
+    const notas = await Nota.find({});
 
     const contexto = {
-        titulo_pagina: 'Notas App',
-        notas: notas, // mantenha o nome da variável que seu index.hbs já usa
-        pesquisa: pesquisa,
-    };
+        titulo_pagina: "Gerenciador de Notas de Texto",
+        notas: notas,
+    }
 
+    // renderiza o arquivo index.hbs, dentro da pasta view
     res.render('index', contexto);
 };
 

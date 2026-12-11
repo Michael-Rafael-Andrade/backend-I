@@ -15,7 +15,7 @@
 
             <!-- Corpo do cartão com os campos editáveis -->
             <div class="card-body">
-                <form method="POST" action="/nota/altera/{{id}}">
+                <form method="POST" action="/nota/altera/{{_id}}">
 
                     <!-- Campo: Chave (somente leitura) -->
                     <div class="mb-3">
@@ -23,7 +23,7 @@
                             ID
                         </label>
                         <!-- bg-light deixa o fundo cinza para indicar bloqueio -->
-                        <input type="text" class="form-control bg-light" id="id" name="id" value="{{id}}" readonly />
+                        <input type="text" class="form-control bg-light" id="id" name="id" value="{{_id}}" readonly />
                     </div>
 
                     <!-- Campo: Título -->
